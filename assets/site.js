@@ -388,8 +388,9 @@
     });
   }
 
-  /* ---------- Khôlles : « Je prépare ma khôlle », le dernier programme, puis un bouton
-     qui déplie les programmes précédents du plus récent au plus ancien ---------- */
+  /* ---------- Khôlles : « Je prépare ma khôlle », le dernier programme mis en ligne, puis un bouton
+     qui déplie les programmes précédents du plus récent au plus ancien.
+     Les programmes pas encore en ligne ne sont pas affichés. ---------- */
   function setupKholles() {
     var list = document.querySelector("#kholles .items");
     if (!list) return;
@@ -419,7 +420,8 @@
       });
     }
     fold(before, "old", before.length === 1 ? "Voir le programme précédent ▾" : "Voir les %n programmes précédents ▾", "Masquer les programmes précédents ▴");
-    fold(after, "soon", "Voir les %n programmes à venir ▾", "Masquer les programmes à venir ▴");
+    // programmes pas encore en ligne : on ne les affiche pas du tout
+    after.forEach(function (li) { li.parentNode.removeChild(li); });
   }
 
   /* ---------- Date de mise à jour = date du dernier commit sur GitHub (automatique) ---------- */
