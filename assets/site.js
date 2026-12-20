@@ -136,7 +136,7 @@
           var drop = document.createElement("div");
           drop.className = "menu-drop";
           drop.innerHTML = Array.prototype.map.call(secs, function (s) {
-            var h = s.querySelector("h2");
+            var h = s.querySelector("h2 .hl") || s.querySelector("h2");
             return '<a href="#' + s.id + '">' + (h ? h.textContent.trim() : s.id) + (s.querySelector(".protected") ? ICON.lock : "") + '</a>';
           }).join("");
           wrap.appendChild(drop);

@@ -480,3 +480,11 @@ body { overflow-x: clip; }
 .pw-form.pw-wrong input::placeholder { color: #B3261E; }
 :root[data-theme="dark"] .pw-form.pw-wrong { border-color: #F2B8B5; }
 :root[data-theme="dark"] .pw-form.pw-wrong input::placeholder { color: #F2B8B5; }
+
+/* Boutons PDF directement à côté d'un titre de section (Exercices de khôlles) */
+.sec-title .sec-docs { margin-left: .35rem; }
+.sec-title .sec-docs .doc { font-size: .86rem; font-weight: 400; line-height: 1.5; padding: .2rem .65rem; white-space: nowrap; }
+.sec-title .sec-docs .doc:first-child { border-radius: 7px 0 0 7px; }
+.sec-title .sec-docs .doc.corr { border-radius: 0 7px 7px 0; }
+.sec-title .sec-docs .doc.corr.icon-only { padding-left: .5rem; padding-right: .5rem; }
+.sec-title .pw-form { font-size: 1rem; font-weight: 300; }
