@@ -325,6 +325,48 @@
   }
 
 
+  /* ---------- Corrections protégées (bouton « double coche ») ----------
+     Un lien <a data-pw-key data-pw-hash> demande le mot de passe au clic,
+     dans un petit champ qui apparaît à côté du bouton. Une fois le bon mot
+     de passe donné (mémorisé pour la session), le PDF s'ouvre normalement. */
+  function setupPwLinks() {
+    var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    document.querySelectorAll("a[data-pw-hash]").forEach(function (a) {
+      var key = a.getAttribute("data-pw-key"), form = null;
+      function unlocked() { try { return sessionStorage.getItem(key) === "1"; } catch (e) { return false; } }
+      function closeForm() { if (form) { form.remove(); form = null; } }
+      a.addEventListener("click", function (e) {
+        if (unlocked() || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); e.stopPropagation();
+        if (form) { form.querySelector("input").focus(); return; }
+        form = document.createElement("form");
+        form.className = "lock-form pw-form";
+        form.innerHTML = '<input type="password" placeholder="Mot de passe" autocomplete="off" aria-label="Mot de passe de la correction">' +
+          '<button type="submit" aria-label="Valider" title="Valider">' + ARROW + '</button>';
+        (a.closest(".doc-pair") || a).after(form);
+        var input = form.querySelector("input");
+        input.focus();
+        input.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { closeForm(); a.focus(); } });
+        input.addEventListener("input", function () { form.classList.remove("pw-wrong"); });
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          if (!window.crypto || !crypto.subtle) { input.value = ""; input.placeholder = "Ouvrir le site en https"; return; }
+          sha256Hex(input.value).then(function (h) {
+            if (h === a.getAttribute("data-pw-hash")) {
+              try { sessionStorage.setItem(key, "1"); } catch (x) {}
+              closeForm(); a.click();
+            } else {
+              form.classList.add("pw-wrong"); input.value = ""; input.placeholder = "Mot de passe incorrect"; input.focus();
+            }
+          });
+        });
+      });
+      document.addEventListener("click", function (e) {
+        if (form && !form.contains(e.target) && !a.contains(e.target) && !form.querySelector("input").value) closeForm();
+      });
+    });
+  }
+
   /* ---------- Documents pas encore en ligne ----------
      Chaque lien vers un PDF du site est vérifié : si le fichier n'existe pas encore,
      le bouton passe en pointillés (« à venir ») et n'est plus cliquable.
@@ -503,6 +545,7 @@
   setupTabs();
   setupPdf();
   setupGate();
+  setupPwLinks();
   setupToTop();
   setupSepCounts();
   setupUpdated();

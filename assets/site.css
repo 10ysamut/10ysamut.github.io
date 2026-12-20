@@ -473,3 +473,10 @@ body { overflow-x: clip; }
 
 /* ---------- Sous-titre sous le nom (« Mathématiques en … ») : masqué ---------- */
 #sous-titre { display: none; }
+
+/* Mot de passe d'une correction (bouton double coche) */
+.pw-form { vertical-align: middle; }
+.pw-form.pw-wrong { border-color: #B3261E; }
+.pw-form.pw-wrong input::placeholder { color: #B3261E; }
+:root[data-theme="dark"] .pw-form.pw-wrong { border-color: #F2B8B5; }
+:root[data-theme="dark"] .pw-form.pw-wrong input::placeholder { color: #F2B8B5; }
